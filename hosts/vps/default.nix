@@ -8,6 +8,7 @@
         ./disk-config.nix
         ./hardware.nix
         ../../modules/programs.nix
+        ../../modules/common/ssh.nix
     ];
 
     boot.loader.grub = {
@@ -31,8 +32,8 @@
 
     environment.systemPackages = with pkgs; [ curl tree wget unzip ];
 
-    age.secrets.sakg-email.file=./secrets/sakg-email.age;
-    age.secrets.sakg-hashed-pass.file=./secrets/sakg-hashed-pass.age;
+    age.secrets.sakg-email.file=../../secrets/sakg-email.age;
+    age.secrets.sakg-hashed-pass.file=../../secrets/sakg-hashed-pass.age;
 
     time.timeZone = "Asia/Kolkata";
 

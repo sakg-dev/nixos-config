@@ -8,12 +8,12 @@
         disko.inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    outputs = { nixpkgs ...  }@inputs: let
+    outputs = { nixpkgs, ...  }@inputs: let
         mkSystem = import ./lib/mksystem.nix {
             inherit nixpkgs inputs;
         };
     in {
-        nixosConfigurations.main-vm = mkSystem "main-vm" {
+        nixosConfigurations.vps = mkSystem "vps" {
             system = "x86_64-linux";
             user   = "sakg";
         };
