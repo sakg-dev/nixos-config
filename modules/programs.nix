@@ -64,7 +64,7 @@
             shellAliases = {
                 c="clear";
                 cl="clear && ls -a";
-                rebuild="clear && sudo nixos-rebuild switch --flake /etc/nixos#generic-nixos";
+                rebuild="clear && sudo nixos-rebuild switch --flake /etc/nixos#vps";
             };
         };
     };
