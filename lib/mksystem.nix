@@ -8,9 +8,9 @@ name:
 
 let
     # hardcoded for now as there is no other system
-    isVM = true;
+    isVPS = true;
 
-    machineConfig = ../machines/${name}.nix;
+    vpsConfig = ../hosts/vps;
 
     systemFunc = nixpkgs.lib.nixosSystem;
 
@@ -20,11 +20,11 @@ in systemFunc rec {
 
     modules = [
         { nixpkgs.config.allowUnfree = true; }
-    ] ++ optionals isVM [
+    ] ++ optionals isVPS [
+        vpsConfig
         inputs.agenix.nixosModules.default
         inputs.disko.nixosModules.disko
     ] ++ [
-        machineConfig
         {
             config._module.args = {
                 currentSystem = system;

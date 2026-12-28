@@ -1,0 +1,95 @@
+{
+    lib,
+    pkgs,
+    config,
+    ...
+}:{
+    imports = [
+        ./disk-config.nix
+        ./hardware.nix
+        ../../modules/programs.nix
+    ];
+
+    boot.loader.grub = {
+        efiSupport = true;
+        efiInstallAsRemovable = true;
+    };
+
+    nix = {
+        package = pkgs.nixVersions.latest;
+        extraOptions = ''
+          experimental-features = nix-command flakes
+          keep-outputs = true
+          keep-derivations = true
+        '';
+
+        settings = {
+            substituters = ["https://sakg-dev.cachix.org"];
+            trusted-public-keys = ["sakg-dev.cachix.org-1:xKRYgCYKAMIvX2a6ikjRX6EJ9UwviG3YbGU74I4mTzY="];
+        };
+    };
+
+    environment.systemPackages = with pkgs; [ curl tree wget unzip ];
+
+    age.secrets.sakg-email.file=./secrets/sakg-email.age;
+    age.secrets.sakg-hashed-pass.file=./secrets/sakg-hashed-pass.age;
+
+    time.timeZone = "Asia/Kolkata";
+
+    nix.gc.automatic = true;
+    nix.gc.dates = "00:00";
+
+    # TODO - give web container access to internet for git for below task and do that there
+    systemd.services."site_update" = {
+        path = [ pkgs.git ];
+        script = ''
+            cd /var/lib/nixos-containers/webserver/var/www
+            if [ -d "/var/lib/nixos-containers/webserver/var/www/psite" ]; then
+                cd psite
+                git pull -f
+            else
+                git clone https://github.com/sakg-dev/sakg.dev psite
+            fi
+        '';
+        serviceConfig = {
+            Type = "oneshot";
+            User = "root";
+        };
+        startAt = "*:0/30";
+    };
+
+    networking.useNetworkd = true;
+    systemd.network.enable = true;
+    systemd.network.networks."10-ens18" = {
+        matchConfig.Name = "ens18";
+        address = [
+            "144.91.107.232/18"
+        ];
+        routes = [
+            { Gateway = "144.91.64.1"; }
+        ];
+    };
+    networking.firewall.allowedTCPPorts = [ 22 ];
+
+    networking.nat = {
+        enable = true;
+        externalIP = "144.91.107.232";
+        internalInterfaces = [ "ve-+" ];
+        externalInterface = "ens18";
+        forwardPorts = [
+            { destination = "192.168.100.11:80"; sourcePort = 80; proto="tcp"; }
+            { destination = "192.168.100.11:443"; sourcePort = 443; proto="tcp"; }
+        ];
+    };
+
+    users.users = {
+        sakg = {
+            isNormalUser = true;
+            extraGroups = [ "wheel" ];
+            openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4NtN9GC7F/sH0R90hmhOEZbsZ2tMS73KjzHh9GRA8M me@sakg.dev" ];
+            hashedPassword = config.age.secrets.sakg-hashed-pass.path;
+        };
+    };
+
+    system.stateVersion = "24.05";
+}
