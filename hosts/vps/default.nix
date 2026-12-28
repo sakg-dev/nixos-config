@@ -9,6 +9,7 @@
         ./hardware.nix
         ../../modules/programs.nix
         ../../modules/common/ssh.nix
+        ../../containers/web.nix
     ];
 
     boot.loader.grub = {
@@ -44,8 +45,8 @@
     systemd.services."site_update" = {
         path = [ pkgs.git ];
         script = ''
-            cd /var/lib/nixos-containers/webserver/var/www
-            if [ -d "/var/lib/nixos-containers/webserver/var/www/psite" ]; then
+            cd /var/lib/nixos-containers/web/var/www
+            if [ -d "/var/lib/nixos-containers/web/var/www/psite" ]; then
                 cd psite
                 git pull -f
             else
