@@ -140,7 +140,6 @@
                     "sakg.dev" = {
                         serverName = "sakg.dev";
                         useACMEHost = "sakg.dev";
-                        # TODO: do smthing like schedule or smthing every time, new commit is made in the site, clone that and show that
                         root = "/var/www/psite";
                         forceSSL = true;
                         acmeRoot = "/var/lib/acme/challenges-sakg";

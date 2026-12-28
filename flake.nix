@@ -1,19 +1,22 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  inputs.agenix.url = "github:ryantm/agenix";
-  inputs.disko.url = "github:nix-community/disko";
-  inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
+    description = "NixOS system config by sakg-dev";
 
-  outputs = { nixpkgs, disko, agenix, ...  }:
-    {
-      nixosConfigurations.generic-nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          agenix.nixosModules.default
-          disko.nixosModules.disko
-          ./configuration.nix
-          ./hardware-configuration.nix
-        ];
-      };
+    inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+        agenix.url = "github:ryantm/agenix";
+        disko.url = "github:nix-community/disko";
+        disko.inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    outputs = { nixpkgs ...  }@inputs: let
+        mkSystem = import ./lib/mksystem.nix {
+            inherit nixpkgs inputs;
+        };
+    in {
+        nixosConfigurations.main-vm = mkSystem "main-vm" {
+            system = "x86_64-linux";
+            user   = "sakg";
+        };
     };
 }
+
