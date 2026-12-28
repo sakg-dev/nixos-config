@@ -1,5 +1,5 @@
 let
-    server = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJWYqb/Gm+bmeCDlnc/BkVUYyYdeieE1R0xRKWndQI5l root@nixos";
+    server = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJUMu8DsbOT2QUiuKx0z/QwlvJr9xgEdZNe5ST6MLfw/ root@nixos";
     servers = [ server ];
 in
 {
