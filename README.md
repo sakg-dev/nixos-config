@@ -5,5 +5,6 @@ My simple NixOS Config :)
 - Rebuild NixOS: `nixos-rebuild switch --flake ./#vps --target-host "IP"`
 
 ## Steps after installation: 
-- (T) Create ssh key and add to github
-- (T) Install Wakatime cli
+- (T) Create user ssh key and add to github
+- (T) Install Wakatime cli and configure it
+- Reset Secrets with new system SSH
