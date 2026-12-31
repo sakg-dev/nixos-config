@@ -33,6 +33,7 @@
 
     environment.systemPackages = with pkgs; [ curl tree wget unzip ];
 
+    age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     age.secrets.sakg-email.file=../../secrets/sakg-email.age;
     age.secrets.sakg-hashed-pass.file=../../secrets/sakg-hashed-pass.age;
 
@@ -84,12 +85,16 @@
         ];
     };
 
-    users.users = {
-        sakg = {
-            isNormalUser = true;
-            extraGroups = [ "wheel" ];
-            openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4NtN9GC7F/sH0R90hmhOEZbsZ2tMS73KjzHh9GRA8M me@sakg.dev" ];
-            hashedPassword = config.age.secrets.sakg-hashed-pass.path;
+    users = {
+        mutableUsers = false;
+        users = {
+            sakg = {
+                isNormalUser = true;
+                extraGroups = [ "wheel" ];
+                openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4NtN9GC7F/sH0R90hmhOEZbsZ2tMS73KjzHh9GRA8M me@sakg.dev" ];
+                initialHashedPassword = "$y$j9T$GhNAMdM0FBPHhNCTnF/IO/$X2SCK11ouFESBgFo6q.5oMxGY0SIgU2CMTogZYgjDW8"; # abcd
+                # hashedPasswordFile = config.age.secrets.sakg-hashed-pass.path;
+            };
         };
     };
 
