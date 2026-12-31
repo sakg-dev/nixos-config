@@ -23,7 +23,8 @@
                 init.defaultBranch = "main";
                 user = {
                     name = "sakg-dev";
-                    email = config.age.secrets.sakg-email.path;
+                    # shouldn't do but not a problem as its js email and using it for unified access here
+                    email = builtins.readFile config.age.secrets.sakg-email.path;
                 };
             };
         };
