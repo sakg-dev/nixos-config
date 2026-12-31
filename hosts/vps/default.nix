@@ -93,7 +93,7 @@
                 extraGroups = [ "wheel" ];
                 openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4NtN9GC7F/sH0R90hmhOEZbsZ2tMS73KjzHh9GRA8M me@sakg.dev" ];
                 initialHashedPassword = "$y$j9T$GhNAMdM0FBPHhNCTnF/IO/$X2SCK11ouFESBgFo6q.5oMxGY0SIgU2CMTogZYgjDW8"; # abcd
-                # hashedPasswordFile = config.age.secrets.sakg-hashed-pass.path;
+                hashedPasswordFile = config.age.secrets.sakg-hashed-pass.path; # need to be commented while install
             };
         };
     };
