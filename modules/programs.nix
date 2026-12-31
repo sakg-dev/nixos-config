@@ -1,4 +1,4 @@
-{ lib, pkgs, config, ... }:{
+{ pkgs, config, ... }:{
      programs = {
         tmux = {
             enable = true;
