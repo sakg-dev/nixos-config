@@ -9,7 +9,7 @@
         ./hardware.nix
         ../../modules/programs.nix
         ../../modules/common/ssh.nix
-        ../../containers/web.nix
+        ../../containers/web.nix # containers.<name>.flake??
     ];
 
     boot.loader.grub = {
@@ -62,27 +62,30 @@
     };
 
     networking.useNetworkd = true;
-    systemd.network.enable = true;
-    systemd.network.networks."10-ens18" = {
-        matchConfig.Name = "ens18";
-        address = [
-            "144.91.107.232/18"
-        ];
-        routes = [
-            { Gateway = "144.91.64.1"; }
-        ];
-    };
-    networking.firewall.allowedTCPPorts = [ 22 ];
-
-    networking.nat = {
+    systemd.network = {
         enable = true;
-        externalIP = "144.91.107.232";
-        internalInterfaces = [ "ve-+" ];
-        externalInterface = "ens18";
-        forwardPorts = [
-            { destination = "192.168.100.11:80"; sourcePort = 80; proto="tcp"; }
-            { destination = "192.168.100.11:443"; sourcePort = 443; proto="tcp"; }
-        ];
+        networks."10-ens18" = {
+            matchConfig.Name = "ens18";
+            address = [
+                "144.91.107.232/18"
+            ];
+            routes = [
+                { Gateway = "144.91.64.1"; }
+            ];
+        };
+    };
+    networking = {
+        firewall.allowedTCPPorts = [ 22 ];
+        nat = {
+            enable = true;
+            externalIP = "144.91.107.232";
+            internalInterfaces = [ "ve-+" ];
+            externalInterface = "ens18";
+            forwardPorts = [ # containers.<name>.forwardPorts ??
+                { destination = "192.168.100.11:80"; sourcePort = 80; proto="tcp"; }
+                { destination = "192.168.100.11:443"; sourcePort = 443; proto="tcp"; }
+            ];
+        };
     };
 
     users = {
