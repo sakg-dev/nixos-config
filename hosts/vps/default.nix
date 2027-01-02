@@ -42,25 +42,6 @@
     nix.gc.automatic = true;
     nix.gc.dates = "00:00";
 
-    # TODO - give web container access to internet for git for below task and do that there
-    systemd.services."site_update" = {
-        path = [ pkgs.git ];
-        script = ''
-            cd /var/lib/nixos-containers/web/var
-            mkdir -p www && cd www
-            if [ -d "/var/lib/nixos-containers/web/var/www/psite" ]; then
-                cd psite
-                git pull -f
-            else
-                git clone https://github.com/sakg-dev/sakg.dev psite
-            fi
-        '';
-        serviceConfig = {
-            Type = "oneshot";
-            User = "root";
-        };
-        startAt = "*:0/30";
-    };
 
     networking.useNetworkd = true;
     systemd.network = {

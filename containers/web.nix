@@ -35,6 +35,24 @@ in
             };
             services.resolved.enable = true;
 
+            systemd.services."site_update" = {
+                path = [ pkgs.git ];
+                script = ''
+                    mkdir -p /var/www && cd /var/www
+                    if [ -d "/var/www/psite" ]; then
+                        cd psite
+                        git pull -f
+                    else
+                        git clone https://github.com/sakg-dev/sakg.dev psite
+                    fi
+                '';
+                serviceConfig = {
+                    Type = "oneshot";
+                    User = "root";
+                };
+                startAt = "*:0/30";
+            };
+
             system.stateVersion = "26.05";
         };
     };
