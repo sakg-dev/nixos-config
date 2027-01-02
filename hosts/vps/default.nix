@@ -46,7 +46,8 @@
     systemd.services."site_update" = {
         path = [ pkgs.git ];
         script = ''
-            cd /var/lib/nixos-containers/web/var/www
+            cd /var/lib/nixos-containers/web/var
+            mkdir -p www && cd www
             if [ -d "/var/lib/nixos-containers/web/var/www/psite" ]; then
                 cd psite
                 git pull -f
